@@ -78,12 +78,12 @@
   }
   .mark b{color:var(--gold);font-weight:400}
 
-  figure{margin:0 0 26px;width:100%;position:relative;display:flex;justify-content:center}
+  figure{margin:0 0 28px;width:100%;position:relative;display:flex;justify-content:center}
   .screen{
     position:relative;overflow:hidden;
-    width:min(100%,15.5rem);
+    width:min(100%,17rem);
     aspect-ratio:9/16;
-    max-height:38dvh;
+    max-height:44dvh;
     background:#000;
     border:1px solid rgba(201,162,39,.16);
     box-shadow:0 30px 70px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.6);
@@ -97,10 +97,10 @@
     background:linear-gradient(180deg,rgba(7,6,6,.35) 0%,rgba(7,6,6,0) 22%,rgba(7,6,6,0) 62%,rgba(7,6,6,.55) 100%);
   }
   .sound{
-    position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+    position:absolute;right:9px;bottom:9px;
     z-index:3;appearance:none;cursor:pointer;
-    display:inline-flex;align-items:center;gap:7px;
-    padding:7px 12px 7px 10px;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:6px 10px 6px 8px;
     background:rgba(7,6,6,.62);
     border:1px solid rgba(201,162,39,.34);
     border-radius:999px;
@@ -168,8 +168,16 @@
 
   @media (min-width:520px){
     .frame{padding:34px 34px 38px}
-    .screen{width:16.5rem;max-height:42dvh}
+    .screen{width:18rem;max-height:46dvh}
     .mark{margin-bottom:24px}
+  }
+  @media (max-height:720px){
+    .screen{max-height:33dvh}
+    h1{font-size:clamp(2rem,9.5vw,2.8rem)}
+    .mark{margin-bottom:14px}
+    figure{margin-bottom:18px}
+    .date{margin:16px 0 10px}
+    a.ig{margin-top:22px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important}
