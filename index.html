@@ -97,21 +97,21 @@
     background:linear-gradient(180deg,rgba(7,6,6,.35) 0%,rgba(7,6,6,0) 22%,rgba(7,6,6,0) 62%,rgba(7,6,6,.55) 100%);
   }
   .sound{
-    position:absolute;right:9px;bottom:9px;
+    position:absolute;right:8px;bottom:8px;
     z-index:3;appearance:none;cursor:pointer;
-    display:inline-flex;align-items:center;gap:6px;
-    padding:6px 10px 6px 8px;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:27px;height:27px;padding:0;
     background:rgba(7,6,6,.62);
     border:1px solid rgba(201,162,39,.34);
     border-radius:999px;
     color:var(--gold-hi);
     font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-    font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;
+    font-size:0;letter-spacing:0;
     -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
     transition:opacity .35s ease, color .2s ease, border-color .2s ease;
   }
   .sound:hover{color:#fff;border-color:rgba(201,162,39,.6)}
-  .sound svg{width:11px;height:11px;display:block;stroke:currentColor;fill:none;stroke-width:1.2}
+  .sound svg{width:13px;height:13px;display:block;stroke:currentColor;fill:none;stroke-width:1.15;stroke-linejoin:round}
   .sound[aria-pressed="true"]{opacity:0;pointer-events:none}
 
   h1{
@@ -192,9 +192,8 @@
     <div class="screen">
       <video id="film" src="ego-teaser.mp4" poster="poster.jpg"
              muted playsinline loop autoplay preload="auto" aria-label="EGO teaser film"></video>
-      <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Play with sound">
+      <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Play with sound" title="Sound on">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path d="M16 9.2a4 4 0 0 1 0 5.6"/></svg>
-        <span>Tap for sound</span>
       </button>
     </div>
   </figure>
