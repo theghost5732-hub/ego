@@ -36,7 +36,7 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:calc(env(safe-area-inset-top) + 26px) 22px calc(env(safe-area-inset-bottom) + 26px);
+    padding:calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 22px);
     position:relative;
     overflow-x:hidden;
   }
@@ -59,7 +59,7 @@
     width:100%;max-width:29rem;
     display:flex;flex-direction:column;align-items:center;
     text-align:center;
-    padding:26px 20px 30px;
+    padding:24px 20px 26px;
   }
   .frame::before{
     content:"";position:absolute;inset:0;pointer-events:none;
@@ -74,16 +74,16 @@
   .mark{
     font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
     font-size:9px;font-weight:400;letter-spacing:.42em;text-transform:uppercase;
-    color:var(--mute);margin:0 0 20px;padding-left:.42em;
+    color:var(--mute);margin:0 0 16px;padding-left:.42em;
   }
   .mark b{color:var(--gold);font-weight:400}
 
-  figure{margin:0 0 28px;width:100%;position:relative;display:flex;justify-content:center}
+  figure{margin:0 0 22px;width:100%;position:relative;display:flex;justify-content:center}
   .screen{
     position:relative;overflow:hidden;
-    width:min(100%,17rem);
+    width:min(100%,15rem);
     aspect-ratio:9/16;
-    max-height:44dvh;
+    max-height:32dvh;
     background:#000;
     border:1px solid rgba(201,162,39,.16);
     box-shadow:0 30px 70px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.6);
@@ -114,10 +114,46 @@
   .sound svg{width:13px;height:13px;display:block;stroke:currentColor;fill:none;stroke-width:1.15;stroke-linejoin:round}
   .sound[aria-pressed="true"]{opacity:0;pointer-events:none}
 
+  /* ---- daily tile reveal ---- */
+  .puzzle{width:100%;max-width:20.5rem;margin:0 auto}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(19,1fr);
+    grid-template-rows:repeat(3,1fr);
+    aspect-ratio:2/1;
+    width:100%;
+    background:#070606;
+    border:1px solid rgba(201,162,39,.18);
+    box-shadow:0 26px 60px -34px rgba(0,0,0,.95);
+    overflow:hidden;
+  }
+  .grid i{
+    display:block;
+    background-color:#080706;
+    background-repeat:no-repeat;
+    background-size:1900% 300%;
+    box-shadow:inset 0 0 0 .5px rgba(201,162,39,.17);
+    transition:box-shadow .45s ease;
+  }
+  .grid i.on{
+    background-image:url(ego-face.png);
+    box-shadow:inset 0 0 0 .5px rgba(201,162,39,0);
+    animation:tile-in .55s ease both;
+    animation-delay:var(--d,0s);
+  }
+  @keyframes tile-in{from{opacity:.25}to{opacity:1}}
+  .pz-meta{
+    display:flex;justify-content:space-between;align-items:baseline;
+    width:100%;margin:9px auto 0;
+    font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+    font-size:7.5px;letter-spacing:.26em;text-transform:uppercase;color:#6f6858;
+  }
+  .pz-meta b{color:var(--gold);font-weight:400}
+
   h1{
-    margin:0;
+    margin:24px 0 0;
     font-weight:300;
-    font-size:clamp(2.5rem,11.5vw,3.9rem);
+    font-size:clamp(2.3rem,10.6vw,3.5rem);
     line-height:1;
     letter-spacing:-.005em;
     text-wrap:balance;
@@ -128,7 +164,7 @@
     letter-spacing:.01em;
   }
   .date{
-    margin:22px 0 14px;
+    margin:18px 0 12px;
     font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
     font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--mute);
     padding-left:.4em;
@@ -144,7 +180,7 @@
   }
   .num{
     display:block;
-    font-size:clamp(1.45rem,6.4vw,1.9rem);
+    font-size:clamp(1.35rem,6vw,1.75rem);
     font-weight:300;line-height:1.1;
     font-variant-numeric:tabular-nums;
     color:var(--paper);
@@ -156,7 +192,7 @@
     font-size:7.5px;letter-spacing:.28em;text-transform:uppercase;color:#6f6858;
   }
   a.ig{
-    margin-top:30px;
+    margin-top:24px;
     font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
     font-size:9px;letter-spacing:.3em;text-transform:uppercase;
     color:var(--mute);text-decoration:none;
@@ -167,20 +203,21 @@
   a.ig:focus-visible,.sound:focus-visible{outline:1px solid rgba(201,162,39,.7);outline-offset:4px}
 
   @media (min-width:520px){
-    .frame{padding:34px 34px 38px}
-    .screen{width:18rem;max-height:46dvh}
-    .mark{margin-bottom:24px}
+    .frame{padding:32px 34px 34px}
+    .screen{width:16rem;max-height:34dvh}
+    .mark{margin-bottom:22px}
+    h1{margin-top:28px}
   }
-  @media (max-height:720px){
-    .screen{max-height:33dvh}
-    h1{font-size:clamp(2rem,9.5vw,2.8rem)}
-    .mark{margin-bottom:14px}
-    figure{margin-bottom:18px}
-    .date{margin:16px 0 10px}
-    a.ig{margin-top:22px}
+  @media (max-height:740px){
+    .screen{max-height:26dvh}
+    h1{font-size:clamp(1.9rem,9vw,2.6rem);margin-top:18px}
+    .mark{margin-bottom:12px}
+    figure{margin-bottom:16px}
+    .date{margin:14px 0 10px}
+    a.ig{margin-top:18px}
   }
   @media (prefers-reduced-motion:reduce){
-    *{transition:none!important}
+    *{transition:none!important;animation:none!important}
   }
 </style>
 </head>
@@ -198,6 +235,11 @@
     </div>
   </figure>
 
+  <div class="puzzle">
+    <div class="grid" id="grid" role="img" aria-label="Daily tile reveal"></div>
+    <p class="pz-meta"><span>One tile a day</span><span><b id="pz-now">01</b> / 57</span></p>
+  </div>
+
   <h1>Ego is coming <em>,19</em></h1>
 
   <p class="date">18 · 02 · 2027</p>
@@ -214,10 +256,54 @@
 
 <script>
 (function(){
-  // Countdown is computed from the real launch moment, not a fixed number.
+  /* ---------------- daily tile reveal ----------------
+     One image, 57 tiles (19 x 3), one more revealed each day.
+     Revealed count is a pure function of the date; no backend. */
+  var COLS = 19, ROWS = 3, TOTAL = 57;
+  var START = Date.parse('2026-12-22T00:00:00+02:00');   /* local midnight, 22 Dec 2026 */
+  var DAY_MS = 86400000;
+  /* fixed reveal order (tile index, row-major), precomputed from the image */
+  var ORDER = [23, 19, 26, 25, 40, 28, 31, 10, 0, 33, 16, 8, 34, 38, 39, 45, 22, 29, 30, 24, 56, 51, 32, 44, 53, 4, 1, 2, 14, 11, 27, 5, 42, 41, 13, 35, 18, 6, 54, 37, 12, 43, 7, 55, 15, 36, 17, 3, 49, 21, 46, 52, 9, 48, 20, 50, 47];
+
+  function revealCount(){
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('day'); } catch (e) { q = null; }
+    if (q !== null && q !== '' && isFinite(Number(q))) {
+      return Math.max(0, Math.min(TOTAL, Math.floor(Number(q))));
+    }
+    var days = Math.floor((Date.now() - START) / DAY_MS) + 1;   /* 1 on the start date */
+    return Math.max(1, Math.min(TOTAL, days));
+  }
+
+  var grid = document.getElementById('grid');
+  var tiles = [];
+  for (var i = 0; i < TOTAL; i++){
+    var t = document.createElement('i');
+    var c = i % COLS, r = Math.floor(i / COLS);
+    t.style.backgroundPosition = (c / (COLS - 1) * 100) + '% ' + (r / (ROWS - 1) * 100) + '%';
+    grid.appendChild(t);
+    tiles.push(t);
+  }
+
+  var n = revealCount();
+  var rank = {};
+  for (var k = 0; k < ORDER.length; k++) rank[ORDER[k]] = k;
+  var shown = 0;
+  for (var j = 0; j < TOTAL; j++){
+    if (rank[j] < n){
+      var tt = tiles[j];
+      tt.className = 'on';
+      tt.style.setProperty('--d', Math.min(rank[j], 14) * 35 + 'ms');
+      shown++;
+    }
+  }
+  document.getElementById('pz-now').textContent = (shown < 10 ? '0' : '') + shown;
+  grid.setAttribute('aria-label', 'Daily tile reveal: ' + shown + ' of ' + TOTAL + ' tiles of the EGO face');
+
+  /* ---------------- countdown ---------------- */
   var LAUNCH = Date.parse('2027-02-18T00:00:00+02:00');
   var el = {d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
-  var pad = function(n){ return n < 10 ? '0' + n : String(n); };
+  var pad = function(x){ return x < 10 ? '0' + x : String(x); };
   function tick(){
     var left = LAUNCH - Date.now();
     if (left <= 0){
@@ -234,9 +320,9 @@
   tick();
   setInterval(tick, 250);
 
+  /* ---------------- film ---------------- */
   var film = document.getElementById('film');
   var btn = document.getElementById('sound');
-  // Autoplay muted; sound only after a tap.
   film.muted = true;
   var tryPlay = function(){
     var p = film.play();
